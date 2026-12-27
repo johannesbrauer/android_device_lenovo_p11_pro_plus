@@ -94,6 +94,9 @@ $(call soong_config_set,qtiaudio,feature_lenovo_cirrus_speakers,true)
 TARGET_BOOTLOADER_BOARD_NAME := kona
 TARGET_NO_BOOTLOADER := true
 
+# Double tap to wake
+$(call soong_config_set,qtipower,tap_to_wake_node,/sys/devices/virtual/touch/tp_dev/gesture_on)
+
 # Display
 TARGET_SCREEN_DENSITY := 320
 TARGET_USES_DISPLAY_RENDER_INTENTS := true

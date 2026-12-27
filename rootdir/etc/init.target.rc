@@ -80,7 +80,7 @@ on fs
     chmod 0664 /mnt/vendor/persist/audio/spk_4_f0
     #+PEARLPLUST-369,fangzhihua.wt,20231020,add TP HIDL
     chown root system /sys/devices/virtual/touch/tp_dev/gesture_on
-    chmod 0664 /sys/devices/virtual/touch/tp_dev/gesture_on
+    chmod 0660 /sys/devices/virtual/touch/tp_dev/gesture_on
     chown root system /sys/devices/platform/goodix_ts.0/panel_angle
     chmod 0664 /sys/devices/platform/goodix_ts.0/panel_angle
     chown root system /sys/devices/platform/goodix_ts.0/writemode
