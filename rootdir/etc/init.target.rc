@@ -88,7 +88,7 @@ on fs
     #-PEARLPLUST-369,fangzhihua.wt,20231020,add TP HIDL
     #+PEARLPLUST-1905, huangxinglue.wt, ADD, 2023.11.24, add display hidl
     chown root system /sys/class/ref/ref/brightness_crtl
-    chmod 0664 /sys/class/ref/ref/brightness_crtl
+    chmod 0660 /sys/class/ref/ref/brightness_crtl
     #-PEARLPLUST-1905, huangxinglue.wt, ADD, 2023.11.24, add display hidl
     # vendor.lineage.health charging control: HAL runs as system
     chown system system /sys/class/power_supply/battery/input_suspend

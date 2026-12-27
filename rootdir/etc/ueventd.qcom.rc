@@ -512,3 +512,6 @@ firmware_directories /vendor/firmware_mnt/image/
 # /dev/goodix_penraw 									0444    system  system
 
 /dev/gtp_tools                                                                          0666    system  system
+
+# display highlight HBM
+/sys/devices/virtual/ref/ref brightness_crtl                                            0660    root    system

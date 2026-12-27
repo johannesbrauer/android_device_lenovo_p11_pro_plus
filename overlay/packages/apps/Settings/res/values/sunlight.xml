@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="j716f_sunlight_title">Sunlight boost</string>
+    <string name="j716f_sunlight_summary">Increase brightness beyond the normal maximum in bright sunlight</string>
+</resources>

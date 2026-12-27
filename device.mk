@@ -384,6 +384,8 @@ PRODUCT_PACKAGES += \
 
 # Overlays
 PRODUCT_ENFORCE_RRO_TARGETS := *
+# Compile the adaptive brightness preference with the Settings resources it references.
+PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += $(LOCAL_PATH)/overlay/packages/apps/Settings/res
 
 # Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
