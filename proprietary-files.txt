@@ -1084,11 +1084,8 @@ vendor/etc/init/android.hardware.lights-qti.rc
 vendor/etc/vintf/manifest/android.hardware.lights-qti.xml
 vendor/lib/hw/lights.kona.so
 vendor/lib64/hw/lights.kona.so
-# AIDL V1 接口库：LOS24 的 light AIDL 未生成 NDK 后端，从 LOS21 vendor 补入
-vendor/lib/android.hardware.light-V1-ndk.so
-vendor/lib/android.hardware.light-V1-ndk_platform.so
-vendor/lib64/android.hardware.light-V1-ndk.so
-vendor/lib64/android.hardware.light-V1-ndk_platform.so
+# AIDL V1 接口库：LOS24 的 light AIDL 未生成 NDK 后端，从原厂 VNDK v30 补入
+system_ext/apex/com.android.vndk.v30/lib64/android.hardware.light-V1-ndk_platform.so:vendor/lib64/android.hardware.light-V1-ndk_platform.so
 
 # Media
 system_ext/lib/vendor.qti.hardware.vpp@1.1.so
@@ -2535,8 +2532,8 @@ vendor/lib64/hw/vendor.qti.hardware.sensorscalibrate@1.0-impl.so
 # 缺它则 device_mode / low-latency stream 功能在 DSP 侧无法建立。
 vendor/lib/rfsa/adsp/libsns_device_mode_skel.so
 vendor/lib/rfsa/adsp/libsns_low_lat_stream_skel.so
-vendor/lib64/rfsa/adsp/libsns_device_mode_skel.so
-vendor/lib64/rfsa/adsp/libsns_low_lat_stream_skel.so
+vendor/lib64/rfsa/adsp/libsns_device_mode_skel.so;MAKE_COPY_RULE_ONLY
+vendor/lib64/rfsa/adsp/libsns_low_lat_stream_skel.so;MAKE_COPY_RULE_ONLY
 
 # sensorscalibrate 的 Java 库声明（frameworks 侧 ISensorsCalibrate 权限）。
 vendor/etc/permissions/vendor-qti-hardware-sensorscalibrate.xml
@@ -2676,8 +2673,9 @@ vendor/etc/sensors/proto/sns_wake_gesture.proto
 vendor/etc/sensors/proto/sns_wrist_tilt_gesture.proto
 vendor/etc/sensors/sns_reg_config
 
-# Thermal/Health HIDL libs (prebuilt vendor HALs need them)
-vendor/lib64/android.hardware.thermal@1.0.so
-vendor/lib64/android.hardware.thermal@2.0.so
-vendor/lib/android.hardware.health@2.1.so
-vendor/lib64/android.hardware.health@2.1.so
+# Thermal/Health HIDL libs needed by prebuilt vendor HALs; stock provides them
+# in the VNDK v30 apex, not in vendor.
+system_ext/apex/com.android.vndk.v30/lib64/android.hardware.thermal@1.0.so:vendor/lib64/android.hardware.thermal@1.0.so
+system_ext/apex/com.android.vndk.v30/lib64/android.hardware.thermal@2.0.so:vendor/lib64/android.hardware.thermal@2.0.so
+system_ext/apex/com.android.vndk.v30/lib/android.hardware.health@2.1.so:vendor/lib/android.hardware.health@2.1.so
+system_ext/apex/com.android.vndk.v30/lib64/android.hardware.health@2.1.so:vendor/lib64/android.hardware.health@2.1.so

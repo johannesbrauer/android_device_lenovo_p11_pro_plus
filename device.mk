@@ -286,8 +286,8 @@ PRODUCT_PACKAGES += \
 
 # Lights
 # vendor 预编译 AIDL android.hardware.lights-service.qti 已由 vendor.mk 安装。
-# 该二进制 NEEDED android.hardware.light-V1-ndk{,_platform}.so；LOS24 的
-# AIDL light 未生成 NDK 后端，这两个库从 LOS21 vendor 以预编译 blob 补入
+# 该二进制 NEEDED android.hardware.light-V1-ndk_platform.so；LOS24 的
+# AIDL light 未生成 NDK 后端，该库从原厂 VNDK v30 以预编译 blob 补入
 # （见 proprietary-files.txt）。
 
 PRODUCT_PACKAGES += \
