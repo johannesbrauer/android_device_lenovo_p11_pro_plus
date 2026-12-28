@@ -8,6 +8,26 @@
 #
 ```
 
+## Origin and attribution
+
+This device tree descends from the Lenovo TB-J716F (`p11_pro_plus`) LineageOS device tree created by David Wronek (`ungeskriptet`) and other contributors:
+
+- Original device tree: `https://github.com/ungeskriptet/android_device_lenovo_p11_pro_plus` (LineageOS 21 baseline)
+
+The Android 16/17 and crDroid 17 port, hardware enablement, HAL and SELinux fixes, prebuilt updates, and diagnostic tools were developed by `wanfanggreat`:
+
+- Android 17 port: `https://github.com/wanfanggreat/android_device_lenovo_p11_pro_plus`
+
+This fork is maintained by `johannesbrauer`. The extract-utils migration, VNDK and RFSA extraction fixes, and documentation changes are in its history:
+
+- Current fork: `https://github.com/johannesbrauer/android_device_lenovo_p11_pro_plus`
+
+The tree also incorporates or derives from work by the LineageOS project, crDroid, Qualcomm CodeAurora, and Android Open Source Project contributors, as recorded in file headers and commit history. The `17.0` branch begins with an imported lineage-21 snapshot; the earlier upstream history is preserved in tag `archive/lineage-21` and in the upstream repositories listed above. Individual commit authors should be preserved in git history.
+
+## Licensing
+
+Source files retain their SPDX license identifiers and copyright headers. Most device configuration files are Apache-2.0 as declared in their headers. Prebuilt binaries and stock files under `prebuilts/` remain under their original vendor or upstream licenses and are not relicensed by this repository. Do not remove existing copyright, license, or attribution notices when modifying a file.
+
 Device configuration for the Lenovo Xiaoxin Pad Pro 2021, model TB-J716F, codename `p11_pro_plus`.
 
 - Platform: Qualcomm SM8250 (kona)
