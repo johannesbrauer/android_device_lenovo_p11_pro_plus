@@ -68,6 +68,7 @@ PRODUCT_PACKAGES += \
     libaudiopreprocessing \
     libbatterylistener \
     libbundlewrapper \
+    libcirrusspkrprot \
     libcomprcapture \
     libdownmix \
     libdynproc \
@@ -83,6 +84,7 @@ PRODUCT_PACKAGES += \
     libsndmonitor \
     libspkrprot \
     libsqlite.vendor \
+    libssrec \
     libvisualizer \
     libvolumelistener
 
@@ -195,8 +197,19 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     libdisplayconfig.qti \
     libdisplayconfig.system.qti \
+    libdisplaydebug \
+    libdrmutils \
+    libgpu_tonemapper \
+    libgralloc.qti \
+    libgralloc.system.qti \
+    libgralloccore \
+    libgrallocutils \
+    libhistogram \
     libqdMetaData \
     libqdMetaData.system \
+    libqdutils \
+    libqservice \
+    libsdedrm \
     libsdmcore \
     libsdmutils \
     libtinyxml \
@@ -205,6 +218,9 @@ PRODUCT_PACKAGES += \
     vendor.display.config@1.11.vendor \
     vendor.display.config@2.0 \
     vendor.display.config@2.0.vendor \
+    vendor.qti.hardware.display.allocator@1.0.vendor \
+    vendor.qti.hardware.display.composer@1.0.vendor \
+    vendor.qti.hardware.display.composer@2.0.vendor \
     vendor.qti.hardware.display.mapper@1.1.vendor \
     vendor.qti.hardware.display.mapper@2.0.vendor \
     vendor.qti.hardware.display.mapper@3.0.vendor \
@@ -278,7 +294,9 @@ PRODUCT_PACKAGES += \
 # IPACM
 PRODUCT_PACKAGES += \
     ipacm \
-    IPACM_cfg.xml
+    IPACM_cfg.xml \
+    libipanat \
+    liboffloadhal
 
 # Keymaster
 PRODUCT_PACKAGES += \
@@ -307,12 +325,16 @@ PRODUCT_PACKAGES += \
 # utils::ComponentStore 不兼容）。安装路径仍为
 # /vendor/bin/hw/vendor.dolby.media.c2@1.0-service。
 PRODUCT_PACKAGES += \
+    android.media.audio.common.types-V1-cpp \
     libavservices_minijail \
     libavservices_minijail.vendor \
     libavservices_minijail_vendor \
     libcodec2_hidl@1.0.vendor \
     libcodec2_vndk.vendor \
     libjsoncpp.vendor \
+    libplatformconfig \
+    libstagefright_softomx_plugin.vendor \
+    libvpx.vendor \
     vendor.dolby.media.c2-service
 
 PRODUCT_COPY_FILES += \
@@ -409,6 +431,8 @@ PRODUCT_CHARACTERISTICS := tablet
 # QMI
 PRODUCT_PACKAGES += \
     libjson \
+    libmdnssd \
+    libpsi.vendor \
     libqti_vndfwk_detect \
     libqti_vndfwk_detect.vendor \
     libvndfwk_detect_jni.qti \
@@ -539,7 +563,10 @@ PRODUCT_PACKAGES += \
     android.hardware.wifi-service \
     hostapd \
     libwpa_client \
+    libwifi-hal-ctrl \
     libwifi-hal-qcom \
+    vendor.qti.hardware.wifi.hostapd@1.2.vendor \
+    vendor.qti.hardware.wifi.supplicant@2.2.vendor \
     wpa_supplicant \
     wpa_supplicant.conf
 
