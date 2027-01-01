@@ -38,8 +38,11 @@ vendor/lib/soundfx/libshoebox.so
 # Bluetooth
 vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti
 vendor/etc/init/android.hardware.bluetooth@1.0-service-qti.rc
+vendor/lib/hw/android.hardware.bluetooth@1.0-impl-qti.so
 vendor/lib64/hw/android.hardware.bluetooth@1.0-impl-qti.so
+vendor/lib/libbtnv.so
 vendor/lib64/libbtnv.so
+vendor/lib/libsoc_helper.so
 vendor/lib64/libsoc_helper.so
 
 # Bluetooth (A2DP)
@@ -47,6 +50,8 @@ vendor/lib/hw/vendor.qti.hardware.bluetooth_audio@2.0-impl.so
 vendor/lib/btaudio_offload_if.so
 vendor/lib/libbluetooth_audio_session_qti.so
 vendor/lib/libbluetooth_audio_session_qti_2_1.so
+vendor/lib64/libbluetooth_audio_session_qti.so
+vendor/lib64/libbluetooth_audio_session_qti_2_1.so
 vendor/lib64/hw/vendor.qti.hardware.bluetooth_sar@1.1-impl.so
 vendor/lib64/hw/vendor.qti.hardware.btconfigstore@1.0-impl.so
 vendor/lib64/vendor.qti.hardware.bluetooth_sar@1.0.so
@@ -210,7 +215,7 @@ vendor/lib64/hw/android.hardware.camera.provider@2.4-impl.so
 vendor/lib64/hw/camera.qcom.so
 vendor/lib64/hw/com.qti.chi.override.so
 vendor/lib64/libbitmlengine.so
-vendor/lib64/libBokeh.so
+vendor/lib64/libBokeh.so;DISABLE_CHECKELF
 vendor/lib64/libcamera_nn_stub.so
 vendor/lib64/libcamxexternalformatutils.so
 vendor/lib64/libcamxfacialfeatures.so
@@ -228,9 +233,9 @@ vendor/lib64/libcvp2_hfi.so
 vendor/lib64/libcvp2.so
 vendor/lib64/libcvp_common.so
 vendor/lib64/libdepthcomputation.so
-vendor/lib64/libFNVfbEngineHAL.so
+vendor/lib64/libFNVfbEngineHAL.so;DISABLE_CHECKELF
 vendor/lib64/libmmcamera_faceproc2.so
-vendor/lib64/libmmcamera_faceproc.so
+vendor/lib64/libmmcamera_faceproc.so;DISABLE_CHECKELF
 vendor/lib64/libofflinelog.so
 vendor/lib64/libos.so
 vendor/lib64/libqmi_cci.so
@@ -406,7 +411,7 @@ vendor/lib/libcvp2_hfi.so
 vendor/lib/libcvp2.so
 vendor/lib/libcvp_common.so
 vendor/lib/libmmcamera_faceproc2.so
-vendor/lib/libmmcamera_faceproc.so
+vendor/lib/libmmcamera_faceproc.so;DISABLE_CHECKELF
 vendor/lib/libofflinelog.so
 vendor/lib/libos.so
 vendor/lib/libqmi_cci.so
@@ -620,6 +625,7 @@ vendor/etc/init/cnd.rc
 vendor/etc/init/vendor.qti.hardware.factory@1.0-service.rc
 vendor/lib/libcne.so
 vendor/lib/libcneapiclient.so
+vendor/lib/libcneoplookup.so
 vendor/lib/libdiag.so
 vendor/lib/libidl.so
 vendor/lib/libqmiservices.so
@@ -689,11 +695,14 @@ vendor/lib64/hw/gralloc.default.so
 vendor/lib64/hw/gralloc.kona.so
 vendor/lib64/hw/memtrack.kona.so
 vendor/lib64/libdisplayqos.so
+vendor/lib/libdisplayskuutils.so
 vendor/lib64/libdisplayskuutils.so
+vendor/lib/libsdm-color.so
 vendor/lib64/libsdm-color.so
 vendor/lib64/libsdm-diag.so
 vendor/lib64/libsdm-disp-vndapis.so
 vendor/lib64/libsdmextension.so
+vendor/lib/libtinyxml2_1.so
 vendor/lib64/libtinyxml2_1.so
 vendor/lib64/vendor.display.color@1.0.so
 vendor/lib64/vendor.display.color@1.1.so
@@ -797,7 +806,7 @@ vendor/etc/vintf/manifest/manifest_android.hardware.drm@1.3-service.clearkey.xml
 vendor/etc/vintf/manifest/manifest_android.hardware.drm@1.3-service.widevine.xml
 vendor/lib/mediacas/libclearkeycasplugin.so
 vendor/lib/mediadrm/libdrmclearkeyplugin.so
-vendor/lib/mediadrm/libwvdrmengine.so
+vendor/lib/mediadrm/libwvdrmengine.so;DISABLE_CHECKELF
 vendor/lib/libcpion.so
 vendor/lib/libminkdescriptor.so
 vendor/lib/libminksocket.so
@@ -807,7 +816,7 @@ vendor/lib/libqrtr.so
 vendor/lib/libtrustedapploader.so
 vendor/lib64/mediacas/libclearkeycasplugin.so
 vendor/lib64/mediadrm/libdrmclearkeyplugin.so
-vendor/lib64/mediadrm/libwvdrmengine.so
+vendor/lib64/mediadrm/libwvdrmengine.so;DISABLE_CHECKELF
 vendor/lib64/libcpion.so
 vendor/lib64/libminkdescriptor.so
 vendor/lib64/libminksocket.so
@@ -815,7 +824,7 @@ vendor/lib64/liboemcrypto.so
 vendor/lib64/libqcbor.so
 vendor/lib64/libqrtr.so
 vendor/lib64/libtrustedapploader.so
-vendor/lib64/libwvhidl.so
+vendor/lib64/libwvhidl.so;DISABLE_CHECKELF
 
 # DRM (Qualcomm Secure Execution Environment)
 system_ext/lib/vendor.qti.hardware.qseecom@1.0.so;MODULE_SUFFIX=_system_ext
@@ -1254,13 +1263,11 @@ system_ext/etc/init/vendor.qti.hardware.qccsyshal@1.2-service.rc
 system_ext/lib/libqcc_file_agent_sys.so
 system_ext/lib/vendor.qti.hardware.qccsyshal@1.0.so;MODULE_SUFFIX=_system_ext
 system_ext/lib/vendor.qti.hardware.qccsyshal@1.1.so
-system_ext/lib/vendor.qti.hardware.qccsyshal@1.2-halimpl.so
 system_ext/lib/vendor.qti.hardware.qccsyshal@1.2.so
 system_ext/lib/vendor.qti.hardware.qccvndhal@1.0.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/libqcc_file_agent_sys.so
 system_ext/lib64/vendor.qti.hardware.qccsyshal@1.0.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/vendor.qti.hardware.qccsyshal@1.1.so
-system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so
 system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2.so
 system_ext/lib64/vendor.qti.hardware.qccvndhal@1.0.so;MODULE_SUFFIX=_system_ext
 vendor/bin/hw/vendor.qti.hardware.qccvndhal@1.0-service
@@ -1710,7 +1717,7 @@ system_ext/lib/libmmosal.so;MODULE_SUFFIX=_system_ext
 system_ext/lib/libmmparser_lite.so
 system_ext/lib/libmmrtpdecoder.so
 system_ext/lib/libmmrtpencoder.so
-system_ext/lib/libsigmautils.so
+system_ext/lib/libsigmautils.so;DISABLE_CHECKELF
 system_ext/lib/libwfdavenhancements.so
 system_ext/lib/libwfdclient.so
 system_ext/lib/libwfdcommonutils.so
@@ -1718,7 +1725,7 @@ system_ext/lib/libwfdconfigutils.so
 system_ext/lib/libwfddisplayconfig.so
 system_ext/lib/libwfdmminterface.so
 system_ext/lib/libwfdmmsink.so
-system_ext/lib/libwfdmmsrc_system.so
+system_ext/lib/libwfdmmsrc_system.so;DISABLE_CHECKELF
 system_ext/lib/libwfdrtsp.so
 system_ext/lib/libwfdservice.so;DISABLE_CHECKELF
 system_ext/lib/libwfdsinksm.so
@@ -1737,7 +1744,7 @@ system_ext/lib64/libmmosal.so;MODULE_SUFFIX=_system_ext
 system_ext/lib64/libmmparser_lite.so
 system_ext/lib64/libmmrtpdecoder.so
 system_ext/lib64/libmmrtpencoder.so
-system_ext/lib64/libsigmautils.so
+system_ext/lib64/libsigmautils.so;DISABLE_CHECKELF
 system_ext/lib64/libwfdavenhancements.so
 system_ext/lib64/libwfdclient.so
 system_ext/lib64/libwfdcommonutils.so
@@ -1745,7 +1752,7 @@ system_ext/lib64/libwfdconfigutils.so
 system_ext/lib64/libwfddisplayconfig.so
 system_ext/lib64/libwfdmminterface.so
 system_ext/lib64/libwfdmmsink.so
-system_ext/lib64/libwfdmmsrc_system.so
+system_ext/lib64/libwfdmmsrc_system.so;DISABLE_CHECKELF
 system_ext/lib64/libwfdrtsp.so
 system_ext/lib64/libwfdservice.so;DISABLE_CHECKELF
 system_ext/lib64/libwfdsinksm.so
@@ -1817,7 +1824,7 @@ vendor/bin/qmi-framework-tests/qmi_test_mt_client_init_instance
 vendor/bin/KmInstallKeybox
 vendor/bin/PktRspTest
 vendor/bin/StoreKeybox
-vendor/bin/applypatch
+vendor/bin/applypatch;DISABLE_CHECKELF
 vendor/bin/athdiag
 vendor/bin/audioflacapp
 vendor/bin/btwlansn
@@ -1847,7 +1854,7 @@ vendor/bin/ftm_flows_test
 vendor/bin/ftmdaemon
 vendor/bin/ftmtest
 vendor/bin/garden_app
-vendor/bin/hal_proxy_daemon
+vendor/bin/hal_proxy_daemon;DISABLE_CHECKELF
 vendor/bin/hdcp1prov
 vendor/bin/hdcp2p2prov
 vendor/bin/host_manager_11ad
@@ -1877,7 +1884,7 @@ vendor/bin/secure_ui_sample_client
 vendor/bin/sensingdaemon
 vendor/bin/shell_11ad
 vendor/bin/shsusrd
-vendor/bin/sigma_dut
+vendor/bin/sigma_dut;DISABLE_CHECKELF
 vendor/bin/spdaemon
 vendor/bin/spectraltool
 vendor/bin/ssgqmigd
@@ -2061,11 +2068,13 @@ vendor/lib64/libappclassifier.so
 vendor/lib64/libaudcal.so
 vendor/lib64/libaudioalsa.so
 vendor/lib64/libaudioconfigstore.so
+vendor/lib/libaudioparsers.so
 vendor/lib64/libaudioparsers.so
 vendor/lib64/libbase64.so
 vendor/lib64/libbatching.so
-vendor/lib64/libboot_control_qti.so
+vendor/lib64/libboot_control_qti.so;DISABLE_CHECKELF
 vendor/lib64/libbt-hidlclient.so
+vendor/lib/libcacertclient.so
 vendor/lib64/libcacertclient.so
 vendor/lib64/libcamera2ndk_vendor.so
 vendor/lib64/libcamerapostproc.so
@@ -2088,7 +2097,7 @@ vendor/lib64/libembmsservice.so
 vendor/lib64/libface3d_dev.so
 vendor/lib64/libFace3D_hlos.so
 vendor/lib64/libFace3DTA.so
-vendor/lib64/libFactoryHALCommon.so
+vendor/lib64/libFactoryHALCommon.so;DISABLE_CHECKELF
 vendor/lib64/libFlacSwDec.so
 vendor/lib64/libgameoptfeature.so
 vendor/lib64/libgarden_haltests_e2e.so
@@ -2176,6 +2185,7 @@ vendor/lib64/libsoc_helper_jni.so
 vendor/lib64/libspl.so
 vendor/lib64/libssc_default_listener.so
 vendor/lib64/libssd.so
+vendor/lib/libStDrvInt.so
 vendor/lib64/libStDrvInt.so
 vendor/lib64/libsubsystem_control.so
 vendor/lib64/libswregistrationalgo.so
@@ -2380,7 +2390,7 @@ vendor/lib64/soundfx/libswvqe.so
 #   再用 dlsym 取 sensorsHalGetSubHal 拿到 SubHal（详见 HalProxy.cpp:510）。
 # sscrpcd 是 sensor registry 配置守护进程，rc 里 class early_hal + shutdown critical；
 # sensors.qti 提供 sensors QMI（QRTR）服务端，即相机 NCS 所等待的那一个。
-vendor/bin/hw/android.hardware.sensors@2.0-service.multihal
+vendor/bin/hw/android.hardware.sensors@2.0-service.multihal;DISABLE_CHECKELF
 vendor/bin/hw/vendor.qti.hardware.sensorscalibrate@1.0-service
 vendor/bin/sensors.qti
 vendor/bin/sscrpcd

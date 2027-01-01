@@ -15,8 +15,15 @@ from extract_utils.main import (
 )
 
 
+def lib_fixup_light_ndk_platform(lib: str, partition: str) -> str:
+    if partition == 'vendor':
+        return f'{lib}_vendor'
+    return lib
+
+
 lib_fixups_user: lib_fixups_user_type = {
     **lib_fixups,
+    'android.hardware.light-V1-ndk_platform': lib_fixup_light_ndk_platform,
     'android.media.audio.common.types-V1-cpp': lib_fixup_remove,
     'libmdnssd': lib_fixup_remove,
 }

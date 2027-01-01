@@ -133,14 +133,13 @@ BOARD_FLASH_BLOCK_SIZE := 262144 # (BOARD_KERNEL_PAGESIZE * 64)
 BOARD_BOOTIMAGE_PARTITION_SIZE := 100663296
 BOARD_DTBOIMG_PARTITION_SIZE := 25165824
 BOARD_RECOVERYIMAGE_PARTITION_SIZE := 104857600
-# vendor_a occupies 1,734,688 sectors (888,160,256 bytes) in super.  Pin the
-# image to the same size so fastboot does not shrink vendor_a on flash; a
-# shorter image makes fastboot's logical resize path rewrite the partition.
-BOARD_VENDORIMAGE_PARTITION_SIZE := 888160256
-# The validated P2-C1 vendor image uses a compact inode table (3,360 inodes
-# for ~3,250 files).  Without this the default ~53k inodes consume about 12 MB
-# of data blocks and e2fsdroid runs out of space inside the 888,160,256-byte
-# partition.  Keep the small table; the content still fits with headroom.
+# Vendor is a dynamic logical partition in the 8 GiB super partition.  The
+# previous 888,160,256-byte pin left no room for the full recovery image that
+# Lineage embeds in vendor.  Use 1 GiB to fit that recovery image plus the
+# existing vendor content, and let fastbootd resize vendor_a on flash.
+BOARD_VENDORIMAGE_PARTITION_SIZE := 1073741824
+# Keep the compact inode table (3,600 inodes for ~3,250 files).  Without this
+# the default ~53k inodes consume about 12 MB of data blocks.
 BOARD_VENDORIMAGE_EXTFS_INODE_COUNT := 3600
 # system, system_ext and product use the official LineageOS dynamic
 # partition reserved-size policy (vendor/lineage/config/BoardConfigReservedSize.mk),

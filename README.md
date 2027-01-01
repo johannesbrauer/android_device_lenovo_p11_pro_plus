@@ -34,7 +34,7 @@ Device configuration for the Lenovo Xiaoxin Pad Pro 2021, model TB-J716F, codena
 - Target: crDroid 17 / Android 17, target-level 7
 - Variant: `lineage_p11_pro_plus-userdebug`
 - Stock base: ZUI 15.0.485 (Android 13, build `TKQ1.221013.002`)
-- Status: baseline port with camera orientation, adaptive brightness, and rotation still under investigation
+- Status: full crDroid 17 build completes; not manually tested on device. Camera orientation, adaptive brightness, and rotation validation are still pending. See [CHANGELOG.md](CHANGELOG.md).
 
 This repository contains public source configuration only. Proprietary vendor blobs are not tracked here; they are extracted locally from stock firmware.
 
@@ -44,8 +44,10 @@ This repository contains public source configuration only. Proprietary vendor bl
 |---|---|---|
 | Device | `https://github.com/johannesbrauer/android_device_lenovo_p11_pro_plus` | `17.0` |
 | Kernel | `https://github.com/johannesbrauer/android_kernel_lenovo_sm8250` | `17.0` |
-| Display HAL | `https://github.com/johannesbrauer/android_hardware_qcom_display` | `17.0-p11_pro_plus` |
+| Display HAL | `https://github.com/johannesbrauer/android_hardware_qcom_display` | `17.0` |
 | Boot control | `https://github.com/johannesbrauer/android_hardware_qcom_bootctrl` | `17.0` |
+| Hardware interfaces | `https://github.com/johannesbrauer/android_hardware_interfaces` | `17.0` |
+| Legacy IPACM | `https://github.com/johannesbrauer/android_vendor_qcom_opensource_data-ipa-cfg-mgr` | `17.0` |
 
 ## Quick start
 
